@@ -1,1 +1,145 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#103b31">
+<title>Dawat-e-Walima | Ahad & Hera Umair</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--green:#103b31;--deep:#092820;--cream:#f7f3e9;--gold:#c8aa68;--ink:#18352e}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;width:100%;background:var(--cream);-webkit-text-size-adjust:100%}
+body{color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;overflow-x:hidden}
+.page{min-height:100svh;min-height:100vh;width:100%;display:none;position:relative;padding:18px 14px 34px;overflow-x:hidden}
+.page.active{display:flex;animation:fadeIn .45s ease both}
+@keyframes fadeIn{from{opacity:.2;transform:translateY(8px)}to{opacity:1;transform:none}}
+.frame{width:100%;max-width:560px;min-height:calc(100vh - 52px);min-height:calc(100svh - 52px);margin:auto;border:1px solid rgba(200,170,104,.7);outline:1px solid rgba(200,170,104,.25);outline-offset:-8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 22px 62px;position:relative}
+.dark{background:linear-gradient(145deg,#164b3e,var(--deep));color:#fff}
+.light{background:var(--cream);color:var(--ink)}
+.ornament{color:var(--gold);letter-spacing:10px;font-size:27px;margin:0 0 18px}
+.arabic{font-family:"Amiri",serif;font-size:29px;line-height:1.7;color:var(--gold);margin:0 0 12px}
+.kicker{font:500 10px/1.8 Montserrat,Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(50px,13vw,78px);font-weight:500;line-height:.95;margin:22px 0;color:#fff}
+button,.button{appearance:none;-webkit-appearance:none;border:1px solid var(--gold);border-radius:0;background:transparent;color:inherit;padding:15px 20px;font:500 11px Montserrat,Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;text-decoration:none;display:inline-block;min-height:48px;touch-action:manipulation}
+button:active,.button:active{opacity:.75}
+.envelope-wrap{width:min(78vw,320px);height:215px;position:relative;margin:30px auto 20px;perspective:900px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.envelope{position:absolute;inset:32px 0 0;background:#d9c69b;border:1px solid #b99a5c;border-radius:3px;overflow:visible}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#eadbb8,#c9b17d);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:3}
+.flap{position:absolute;top:0;left:0;width:100%;height:130px;background:#eadbb8;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;z-index:5;transition:transform .8s ease}
+.letter{position:absolute;left:8%;width:84%;height:160px;top:26px;background:#fffaf0;border:1px solid #c8aa68;z-index:2;display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--green);transition:transform .8s ease}
+.letter .arabic{font-size:21px;color:var(--green);margin:0}
+.seal{position:absolute;z-index:6;left:50%;top:105px;transform:translateX(-50%);width:46px;height:46px;border-radius:50%;background:#a77e3c;color:#f8e9c7;display:grid;place-items:center;font-size:22px;transition:opacity .25s}
+.envelope-wrap.open .flap{transform:rotateX(180deg);z-index:1}
+.envelope-wrap.open .letter{transform:translateY(-95px);z-index:4}
+.envelope-wrap.open .seal{opacity:0}
+.hint{font:10px Montserrat,Arial,sans-serif;letter-spacing:1.5px;color:#e6d7b4;margin:5px 0 20px}
+.invite-copy{font-size:clamp(22px,5.8vw,29px);line-height:1.45;max-width:440px;margin:20px auto}
+.bride{font-size:clamp(43px,11vw,64px);line-height:1.05;margin:12px 0 20px;font-weight:500}
+.event-title{font-size:clamp(42px,11vw,62px);font-weight:500;margin:10px 0 22px}
+.goldline{width:65px;border:0;border-top:1px solid var(--gold);margin:18px auto}
+.details-card{width:100%;max-width:450px;background:#fffdf8;border:1px solid #e3d6b9;padding:25px 20px;text-align:left;box-shadow:0 12px 30px rgba(36,48,39,.05)}
+.detail{margin:20px 0}
+.detail-label{font:500 10px Montserrat,Arial,sans-serif;letter-spacing:3px;color:#a17d43;margin-bottom:7px}
+.detail-value{font-size:clamp(24px,6vw,31px);line-height:1.25;overflow-wrap:anywhere}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:24px}
+.actions>*{flex:1 1 145px;text-align:center}
+.actions .primary{background:var(--green);color:#fff;border-color:var(--green)}
+.actions .secondary{color:var(--green);background:transparent}
+.footer-note{font-size:21px;line-height:1.4;margin:20px auto 0;max-width:390px}
+.nav{position:absolute;bottom:17px;left:0;right:0;display:flex;justify-content:center;gap:9px;pointer-events:none}
+.dot{width:7px;height:7px;border-radius:50%;background:#b8aa8e;opacity:.5}
+.dot.on{background:var(--gold);opacity:1}
+.page-number{position:absolute;top:16px;right:20px;font:10px Montserrat,Arial,sans-serif;letter-spacing:2px;color:var(--gold)}
+@media(max-height:680px){.frame{padding-top:28px;padding-bottom:58px}.envelope-wrap{height:180px;margin:16px auto}.envelope-wrap .letter{height:140px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<section class="page dark active" id="page1">
+ <div class="frame">
+  <div class="page-number">01 / 03</div>
+  <div class="ornament">✧ ✿ ✧</div>
+  <p class="kicker">A little envelope, a heartfelt invitation</p>
+  <div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="Open invitation">
+   <div class="envelope">
+    <div class="letter"><div class="arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="kicker" style="color:#9d7b42;margin-top:8px">You are invited</div></div>
+    <div class="flap"></div><div class="seal">✦</div>
+   </div>
+  </div>
+  <p class="hint" id="hint">TAP THE ENVELOPE TO OPEN</p>
+  <button type="button" id="openBtn">Open Invitation</button>
+  <div class="nav"><i class="dot on"></i><i class="dot"></i><i class="dot"></i></div>
+ </div>
+</section>
+<section class="page light" id="page2">
+ <div class="frame">
+  <div class="page-number">02 / 03</div>
+  <div class="ornament">✧ ✿ ✧</div>
+  <p class="arabic" style="color:var(--green)">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+  <p class="kicker">With the blessings of Almighty Allah</p>
+  <p class="invite-copy">I, <strong>Ahad</strong>, warmly invite you to join me in celebrating the joyous occasion of my wedding with</p>
+  <div class="bride">Hera Umair</div>
+  <hr class="goldline">
+  <p class="invite-copy" style="font-size:23px">Your presence, duas and blessings will make this special occasion even more memorable. I look forward to celebrating with you.</p>
+  <button type="button" id="detailsBtn">View Event Details ↓</button>
+  <div class="nav"><i class="dot"></i><i class="dot on"></i><i class="dot"></i></div>
+ </div>
+</section>
+<section class="page light" id="page3">
+ <div class="frame">
+  <div class="page-number">03 / 03</div>
+  <div class="ornament">✧</div>
+  <p class="kicker">You are cordially invited to</p>
+  <div class="event-title">Dawat-e-Walima</div>
+  <div class="details-card">
+   <div class="detail"><div class="detail-label">DATE</div><div class="detail-value">Sunday, 10 January 2027</div></div>
+   <div class="detail"><div class="detail-label">TIME</div><div class="detail-value">7:00 PM</div></div>
+   <div class="detail"><div class="detail-label">VENUE</div><div class="detail-value">Blessing Garden<br>Ramraipur, Bhadohi</div></div>
+   <div class="actions">
+    <a class="button primary" href="https://www.google.com/maps/search/?api=1&query=Blessing+Garden+Ramraipur+Bhadohi" target="_blank" rel="noopener">Get Directions ↗</a>
+    <button type="button" class="secondary" id="shareBtn">Share Invitation</button>
+   </div>
+  </div>
+  <p class="footer-note">Your presence is our blessing.<br><strong>With duas and warm regards,<br>Ahad</strong></p>
+  <div class="nav"><i class="dot"></i><i class="dot"></i><i class="dot on"></i></div>
+ </div>
+</section>
+<script>
+(function(){
+ let hasOpened=false;
+ function goToPage(number){
+   const pages=document.querySelectorAll('.page');
+   pages.forEach(function(page){page.classList.remove('active');});
+   const target=document.getElementById('page'+number);
+   if(target){target.classList.add('active');}
+   window.scrollTo(0,0);
+ }
+ function openInvitation(){
+   if(hasOpened){goToPage(2);return;}
+   hasOpened=true;
+   const envelope=document.getElementById('envelope');
+   envelope.classList.add('open');
+   document.getElementById('hint').textContent='YOUR INVITATION IS OPENING…';
+   window.setTimeout(function(){goToPage(2);},1100);
+ }
+ document.getElementById('envelope').addEventListener('click',openInvitation);
+ document.getElementById('envelope').addEventListener('keydown',function(event){
+   if(event.key==='Enter'||event.key===' '){event.preventDefault();openInvitation();}
+ });
+ document.getElementById('openBtn').addEventListener('click',openInvitation);
+ document.getElementById('detailsBtn').addEventListener('click',function(){goToPage(3);});
+ document.getElementById('shareBtn').addEventListener('click',async function(){
+   const shareData={title:'Dawat-e-Walima | Ahad & Hera Umair',text:'You are warmly invited to the Dawat-e-Walima of Ahad & Hera Umair on Sunday, 10 January 2027 at 7:00 PM, Blessing Garden, Ramraipur, Bhadohi.',url:window.location.href};
+   try{
+     if(navigator.share){await navigator.share(shareData);}
+     else if(navigator.clipboard && window.isSecureContext){await navigator.clipboard.writeText(shareData.text+' '+shareData.url);alert('Invitation details copied.');}
+     else{window.prompt('Copy this invitation text:',shareData.text+' '+shareData.url);}
+   }catch(error){}
+ });
+})();
+</script>
+</body>
+</html>
